@@ -1,0 +1,439 @@
+<div class="sheet-main-container">
+
+    <!-- Playbook Toggle (Hidden), Global for all tabs -->
+    <input type="hidden" name="attr_playbook" class="sheet-playbook-toggle" value="american">
+
+    <!-- Tab State (Hidden Input driven by Sheet Worker) -->
+    <input type="hidden" name="attr_sheet_tab" class="sheet-tab-state" value="main">
+
+    <!-- Header (Always Visible) -->
+    <div class="sheet-header">
+        <div class="sheet-header-left">
+            <label>Name</label>
+            <input type="text" name="attr_character_name">
+            <div style="margin-top: 10px;">
+                <label>Pronoun</label>
+                <input type="text" name="attr_pronoun">
+            </div>
+        </div>
+
+        <div class="sheet-header-center">
+            <img src="https://github.com/lysanthus/roll20-character-sheets/blob/master/The%20Between/the-between-logo-clean.png?raw=true"
+                alt="The Between">
+
+            <!-- TABS BUTTONS (Centered under logo) -->
+            <div class="sheet-tab-buttons">
+                <button type="action" name="act_tab_main" class="sheet-tab-btn">Main</button>
+                <button type="action" name="act_tab_playbook" class="sheet-tab-btn">Playbook Moves</button>
+                <button type="action" name="act_tab_masks" class="sheet-tab-btn">Masks</button>
+            </div>
+        </div>
+
+        <div class="sheet-header-right" style="text-align: right;">
+            <div>
+                <label>Playbook</label>
+                <select name="attr_playbook" style="width: 100%;">
+                    <option value="american" selected>The American</option>
+                    <option value="explorer">The Explorer</option>
+                    <option value="factotum">The Factotum</option>
+                    <option value="mother">The Mother</option>
+                    <option value="orphan">The Orphan</option>
+                    <option value="undeniable">The Undeniable</option>
+                    <option value="vessel">The Vessel</option>
+                </select>
+            </div>
+            <div style="margin-top: 10px;">
+                <label>Look</label>
+                <input type="text" name="attr_look">
+            </div>
+            <div style="margin-top: 10px;">
+                <label>Vice</label>
+                <input type="text" name="attr_vice">
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Row (Global) -->
+    <div class="sheet-full-width-section">
+        <div class="sheet-stats-container">
+            <div class="sheet-stat-block">
+                <input type="number" name="attr_vitality" value="0">
+                <label>Vitality</label>
+            </div>
+            <div class="sheet-stat-block">
+                <input type="number" name="attr_composure" value="0">
+                <label>Composure</label>
+            </div>
+            <div class="sheet-stat-block">
+                <input type="number" name="attr_reason" value="0">
+                <label>Reason</label>
+            </div>
+            <div class="sheet-stat-block">
+                <input type="number" name="attr_presence" value="0">
+                <label>Presence</label>
+            </div>
+            <div class="sheet-stat-block">
+                <input type="number" name="attr_sensitivity" value="0">
+                <label>Sensitivity</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 1: MAIN CONTENT -->
+    <div class="sheet-tab-content sheet-content-tab1">
+
+        <div class="sheet-main-grid">
+            <!-- Left Column -->
+            <div>
+                <div class="sheet-section">
+                    <h3>Conditions</h3>
+                    <input type="text" name="attr_condition_1" placeholder="Condition">
+                    <input type="text" name="attr_condition_2" placeholder="Condition">
+                    <input type="text" name="attr_condition_3" placeholder="Condition">
+                </div>
+
+                <div class="sheet-section">
+                    <h3>Moves</h3>
+                    <button type="roll" name="roll_day"
+                        value="&{template:default} {{name=@{character_name} Rolls The Day Move}} {{roll=[[2d6+?{Stat|Vitality,@{vitality}|Composure,@{composure}|Reason,@{reason}|Presence,@{presence}|Sensitivity,@{sensitivity}}]]}}">The
+                        Day Move</button><br>
+                    <button type="roll" name="roll_night"
+                        value="&{template:default} {{name=@{character_name} Rolls The Night Move}} {{roll=[[2d6+?{Stat|Vitality,@{vitality}|Composure,@{composure}|Reason,@{reason}|Presence,@{presence}|Sensitivity,@{sensitivity}}]]}}">The
+                        Night Move</button><br>
+                    <button type="roll" name="roll_info"
+                        value="&{template:default} {{name=@{character_name} Rolls The Information Move}} {{roll=[[2d6+?{Stat|Vitality,@{vitality}|Composure,@{composure}|Reason,@{reason}|Presence,@{presence}|Sensitivity,@{sensitivity}}]]}}">The
+                        Information Move</button><br>
+                    <button type="roll" name="roll_vulnerable"
+                        value="&{template:default} {{name=@{character_name} Rolls The Vulnerable Move}}">The Vulnerable
+                        Move</button><br>
+                    <button type="roll" name="roll_answer"
+                        value="&{template:default} {{name=@{character_name} Answers a Question}} {{roll=[[2d6 + ?{Number of Clues|0} - ?{Complexity|0}]]}}">Answer
+                        a Question</button>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <div class="sheet-section">
+                    <h3>Personal Quarters</h3>
+                    <fieldset class="repeating_personalquarters">
+                        <div class="sheet-list-item">
+                            <input type="checkbox" name="attr_item_used">
+                            <input type="text" name="attr_item_name" style="width: 100%;">
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- AMERICAN: Advancements (Moved here per user request) -->
+                <div class="sheet-section sheet-playbook-specific sheet-american-only">
+                    <h3>Advancements</h3>
+                    <p style="font-size: 0.8em; font-style: italic;">After 5 XP erase them and mark an advance.</p>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_1">
+                        <span>Increase an ability modifier by 1 (max +3)</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_2">
+                        <span>Increase an ability modifier by 1 (max +3)</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_3">
+                        <span>Increase an ability modifier by 1 (max +3)</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_4"> <span>Choose
+                            an additional move from your playbook.</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_5"> <span>Choose
+                            an additional move from your playbook.</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_6"> <span>Write
+                            a custom move for your character.</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_advancementsamerican_7"> <span>Unmark
+                            everything in your Personal Quarters.</span></div>
+                </div>
+
+                <div class="sheet-section">
+                    <h3>XP Track</h3>
+                    <div style="display: flex; gap: 5px; justify-content: center;">
+                        <input type="checkbox" name="attr_xp_1">
+                        <input type="checkbox" name="attr_xp_2">
+                        <input type="checkbox" name="attr_xp_3">
+                        <input type="checkbox" name="attr_xp_4">
+                        <input type="checkbox" name="attr_xp_5">
+                    </div>
+                </div>
+
+                <!-- AMERICAN: Dawn Questions -->
+                <div class="sheet-section sheet-playbook-specific sheet-american-only">
+                    <h3>Dawn Questions</h3>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawn_1" checked> <span>Did the
+                            hunters answer a Question?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawn_2" checked> <span>Did the
+                            hunters resolve a threat?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawn_3" checked> <span>Did you
+                            experience an Echo in the Night?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawnamerican_4"> <span>Did you stick
+                            out in London society?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawnamerican_5"> <span>Did you use
+                            violence to solve a problem?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawnamerican_6"> <span>Did you
+                            encourage a hunter to let loose?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawnamerican_7"> <span>Did you have a
+                            raw, sex encounter?</span></div>
+                    <div class="sheet-list-item"><input type="checkbox" name="attr_dawnamerican_8"> <span>Did you share
+                            a treasured memory?</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: PLAYBOOK MOVES (Full Text) -->
+    <div class="sheet-tab-content sheet-content-tab2">
+        <div class="sheet-section sheet-playbook-specific sheet-american-only">
+            <h3>The American Moves</h3>
+            <p>You start with The Quickening. Choose one more below.</p>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_1" checked>
+                    <span class="sheet-move-name">THE QUICKENING</span>
+                    <button type="roll" name="roll_quickening_move"
+                        value="&{template:default} {{name=The Quickening}} {{roll=[[2d6 + ?{Attribute|Composure,@{composure}|Sensitivity,@{sensitivity}}]]}}">Roll</button>
+                </div>
+                <p>You live with a curse that causes you to become savage—even feral—to the point where your body
+                    physically changes. At the start of the Dusk phase, roll with Composure or Sensitivity, your choice.
+                </p>
+                <p><b>10+:</b> Your body is stronger and faster, and you manage to keep the quickening in check. You
+                    roll with Advantage when taking actions that use Vitality until the next Dawn phase.</p>
+                <p><b>7-9:</b> You manage to keep the quickening in check, but just barely; take the following
+                    Condition: Drained.</p>
+                <p><b>Miss:</b> You are going to lose control: Retire this character OR Reveal your curse to another
+                    hunter (see book for details).</p>
+                <p><b>12+:</b> Your heightened sense of hearing and smell will help you uncover an additional Clue that
+                    no other hunter would be able to detect. During the Dawn phase, tell the Keeper what the Clue is; it
+                    cannot conclusively answer a Question.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_2">
+                    <span class="sheet-move-name">THE AWAKENED SOUL</span>
+                </div>
+                <p>You are sensitive to the desires and behaviors of animals.</p>
+                <p>When you <i>encounter an animal</i>, you may ask the Keeper, “What does this animal want me to do?”
+                    "The Keeper will answer truthfully and completely. When you <i>act on the answer or pursue a course
+                        of action in which an intuitive understanding of an animal’s behavior would be helpful</i>, any
+                    associated rolls are taken with Advantage.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_3">
+                    <span class="sheet-move-name">FASTEST GUN IN THE WEST</span>
+                </div>
+                <p>When you take this move, add the 1851 Colt Navy Revolver to your Personal Quarters. This item is
+                    never marked when using it to take advantage on a die roll. After a die roll, you can choose to mark
+                    it in order to re-roll one die of your choice.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_4">
+                    <span class="sheet-move-name">AS CRUEL AS THE HARLOT’S CURSE</span>
+                    <button type="roll" name="roll_harlot_move"
+                        value="&{template:default} {{name=As Cruel as the Harlot’s Curse}} {{roll=[[2d6 + @{vitality}]]}}">Roll+Vit</button>
+                </div>
+                <p>When you <i>indulge your vice—alone—in the dark and seedy underbelly of London in order to deaden
+                        your senses</i>, roll with Vitality.</p>
+                <p><b>10+:</b> Clear a Condition and choose two from the list below.</p>
+                <p><b>7-9:</b> Clear a Condition and choose one.</p>
+                <ul>
+                    <li>You don’t draw any unwanted attention.</li>
+                    <li>You befriend a Side Character.</li>
+                    <li>You gain some resistance to your curse; on your next Quickening roll, increase the success tier
+                        by one step.</li>
+                    <li>You stumble on a Clue. Tell the Keeper what it is. The Clue cannot conclusively answer a
+                        Question by itself.</li>
+                </ul>
+                <p><b>Miss:</b> The Keeper makes a move against you.</p>
+                <p><b>12+:</b> You also take a memento; ask another hunter what it is and then put it in your Personal
+                    Quarters.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_5">
+                    <span class="sheet-move-name">TALL TALES</span>
+                    <button type="roll" name="roll_talltales_move"
+                        value="&{template:default} {{name=Tall Tales}} {{roll=[[2d6 + @{presence}]]}}">Roll+Pres</button>
+                </div>
+                <p>When you <i>tell a story from back home that is wildly unbelievable in order to charm someone</i>,
+                    roll with Presence.</p>
+                <p><b>10+:</b> They fall for your charm and do as you wish OR reveal a Clue, your choice. They won’t ask
+                    for anything in return.</p>
+                <p><b>7-9:</b> They fall for your charm and do as you wish OR reveal a Clue, your choice.</p>
+                <p><b>Miss:</b> The Keeper makes a move against you.</p>
+                <p><b>12+:</b> They also give you a keepsake to remember them by; ask another hunter what it is and then
+                    write it down in your Personal Quarters.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_6">
+                    <span class="sheet-move-name">DISGUISE KIT</span>
+                </div>
+                <p>You have a trunk full of costumes, wigs, makeup, props, and other supplies to help you look like
+                    someone you are not. When you <i>rifle through the trunk</i>, add a costume to your Personal
+                    Quarters. You can do this up to five times.</p>
+                <div>
+                    <input type="checkbox" name="attr_disguise_1">
+                    <input type="checkbox" name="attr_disguise_2">
+                    <input type="checkbox" name="attr_disguise_3">
+                    <input type="checkbox" name="attr_disguise_4">
+                    <input type="checkbox" name="attr_disguise_5">
+                </div>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_movesamerican_7">
+                    <span class="sheet-move-name">CUSTOM MOVE</span>
+                </div>
+                <textarea name="attr_movesamerican_custom"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: MASKS (Full Text) -->
+    <div class="sheet-tab-content sheet-content-tab3">
+        <!-- AMERICAN: Mask of the Past -->
+        <div class="sheet-section sheet-playbook-specific sheet-american-only">
+            <h3>The Mask of the Past</h3>
+            <p>Mark the first unmarked box.</p>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_1">
+                    <span class="sheet-move-name">Flashback to childhood privilege.</span>
+                </div>
+                <p>Narrate a flashback to your childhood that shows the high level of privilege you were born into.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_2">
+                    <span class="sheet-move-name">Flashback to arrogant youth.</span>
+                </div>
+                <p>Narrate a flashback to your youth showing what an arrogant, willful brat you were.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_3">
+                    <span class="sheet-move-name">Flashback to resentment of parents.</span>
+                </div>
+                <p>Narrate a flashback to your young adulthood that shows the incident that made you start to resent,
+                    even despise, your parents.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_4">
+                    <span class="sheet-move-name">Flashback to going West.</span>
+                </div>
+                <p>Narrate a flashback to the time after you finally went West that shows you happy and free.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_5">
+                    <span class="sheet-move-name">Flashback to receiving the curse.</span>
+                </div>
+                <p>Narrate a flashback to the incident that caused you to receive the quickening curse.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_6">
+                    <span class="sheet-move-name">Flashback to hurting someone you care about.</span>
+                </div>
+                <p>Narrate a flashback to the time when the quickening curse caused you to hurt someone you care about.
+                </p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskpastamerican_7">
+                    <span class="sheet-move-name">Flashback to going on the run.</span>
+                </div>
+                <p>Narrate a flashback showing the incident that caused you to go on the run.</p>
+            </div>
+        </div>
+
+        <!-- AMERICAN: Mask of the Future -->
+        <div class="sheet-section sheet-playbook-specific sheet-american-only">
+            <h3>The Mask of the Future</h3>
+            <p>Mark any box you wish.</p>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskfutureamerican_1">
+                    <span class="sheet-move-name">THE GILDED DOOR: Most-Beloved.</span>
+                </div>
+                <p>Take the following Condition: Most-Beloved. Tell the other hunters they can no longer choose The
+                    Gilded Door on their own playbook (this does not count as being marked for them). You can never
+                    clear Most-Beloved.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskfutureamerican_2">
+                    <span class="sheet-move-name">THE MOSS-COVERED GATE: Letter from home.</span>
+                </div>
+                <p>Narrate a scene in which you receive a letter from one of your parents urging you to return home.
+                    What does the letter say? Then tell the Keeper to put The Pinkerton in play.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskfutureamerican_3">
+                    <span class="sheet-move-name">THE DARKENED THRESHOLD: Hurt an innocent.</span>
+                </div>
+                <p>Narrate a scene in which you hurt an innocent because of your curse.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskfutureamerican_4">
+                    <span class="sheet-move-name">THE COSMIC PASSAGE: +1 Sensitivity, -2 Reason.</span>
+                </div>
+                <p>Increase your Sensitivity by 1 (Max +3) and reduce your Reason by 2.</p>
+            </div>
+
+            <div class="sheet-move-full">
+                <div class="sheet-flex-row">
+                    <input type="checkbox" name="attr_maskfutureamerican_5">
+                    <span class="sheet-move-name">THE BLOOD-SOAKED PORTAL: Destroyed.</span>
+                </div>
+                <p>Narrate a scene in which you are physically destroyed. This character is now retired.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="sheet-footer">
+        Based on The Between by Jason Cordova. Character Sheet for Roll20.
+    </div>
+
+</div>
+
+<!-- Sheet Workers -->
+<script type="text/worker">
+    const playbooks = ["american", "explorer", "factotum", "mother", "orphan", "undeniable", "vessel"];
+    
+    // Tab Switching Logic
+    const tabs = ["main", "playbook", "masks"];
+    tabs.forEach(button => {
+        on(`clicked:tab_${button}`, function() {
+            setAttrs({
+                sheet_tab: button
+            });
+        });
+    });
+
+    on("change:playbook", function(eventInfo) {
+        // Any specific JS logic for playbook switching if CSS isn't enough
+    });
+</script>

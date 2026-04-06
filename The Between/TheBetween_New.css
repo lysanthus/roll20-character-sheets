@@ -1,0 +1,351 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@400;700&display=swap');
+
+/* Basic setup */
+.charsheet {
+    font-family: 'Crimson Text', serif;
+    background-color: #ffffff;
+    color: #333;
+    width: 850px;
+    /* Standard Roll20 width usually */
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* Background Image Container */
+.sheet-main-container {
+    background-color: #ffffff;
+    background-image: url('london_skyline_bg.png');
+    /* User to replace with hosted URL */
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: 100% auto;
+    min-height: 1000px;
+    /* Ensure enough height for BG */
+    padding: 20px;
+    padding-bottom: 250px;
+    /* Space for the skyline at bottom */
+}
+
+/* Utility Classes */
+.sheet-hidden {
+    display: none !important;
+}
+
+.sheet-flex-row {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+
+.sheet-flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Crimson Text', serif;
+    margin: 0;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h3 {
+    font-size: 1.1em;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+}
+
+label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.9em;
+    margin-bottom: 0;
+    color: #444;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    border: none;
+    border-bottom: 1px solid #333;
+    background: transparent;
+    font-family: 'Lato', sans-serif;
+    padding: 2px 5px;
+    transition: border-bottom-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    border-bottom-color: #8b0000;
+    /* Deep red highlight */
+    outline: none;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 40px;
+    border: 1px solid #ddd;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* TABS STYLING (Action Buttons) */
+.sheet-tab-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+}
+
+button[type="action"].sheet-tab-btn {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid transparent;
+    /* Invisible border to prevent jump */
+    border-bottom: none;
+    cursor: pointer;
+    color: #555;
+    padding: 5px 15px;
+}
+
+button[type="action"].sheet-tab-btn:hover {
+    color: #8b0000;
+}
+
+/* 
+   Content Hiding/Showing Logic 
+   We use the hidden input .sheet-tab-state[value="..."] ~ .sheet-content-tabX
+*/
+
+.sheet-tab-content {
+    display: none;
+    margin-top: 20px;
+}
+
+input.sheet-tab-state[value="main"]~.sheet-header .sheet-tab-buttons button[name="act_tab_main"] {
+    color: #000;
+    border: 2px solid #333;
+    border-bottom: 2px solid #fff;
+    background: #fff;
+    margin-bottom: -7px;
+    /* Overlap border */
+    z-index: 5;
+}
+
+input.sheet-tab-state[value="playbook"]~.sheet-header .sheet-tab-buttons button[name="act_tab_playbook"] {
+    color: #000;
+    border: 2px solid #333;
+    border-bottom: 2px solid #fff;
+    background: #fff;
+    margin-bottom: -7px;
+    z-index: 5;
+}
+
+input.sheet-tab-state[value="masks"]~.sheet-header .sheet-tab-buttons button[name="act_tab_masks"] {
+    color: #000;
+    border: 2px solid #333;
+    border-bottom: 2px solid #fff;
+    background: #fff;
+    margin-bottom: -7px;
+    z-index: 5;
+}
+
+input.sheet-tab-state[value="main"]~.sheet-content-tab1,
+input.sheet-tab-state[value="playbook"]~.sheet-content-tab2,
+input.sheet-tab-state[value="masks"]~.sheet-content-tab3 {
+    display: block;
+}
+
+
+/* Header Section (Centered Logo) */
+.sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 0px;
+    /* Reduced margin since tabs are here */
+    border-bottom: none;
+}
+
+.sheet-header-left,
+.sheet-header-right {
+    width: 25%;
+}
+
+.sheet-header-center {
+    width: 50%;
+    text-align: center;
+}
+
+.sheet-header-center img {
+    max-width: 100%;
+    max-height: 150px;
+}
+
+.sheet-header-left label,
+.sheet-header-right label {
+    display: block;
+    font-size: 0.8em;
+    color: #666;
+}
+
+.sheet-header-left input,
+.sheet-header-right input,
+.sheet-header-right select {
+    width: 100%;
+    font-size: 1.1em;
+}
+
+
+/* Full Width Sections for Readability */
+.sheet-full-width-section {
+    width: 100%;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+/* 2-Column Grid for Stats/Moves on Main Tab */
+.sheet-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Stats */
+.sheet-stats-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background: #f4f4f4;
+    border: 1px double #ccc;
+    margin-bottom: 20px;
+}
+
+.sheet-stat-block {
+    text-align: center;
+}
+
+.sheet-stat-block input {
+    font-size: 1.5em;
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ccc;
+    background: #fff;
+    border-radius: 50%;
+    height: 40px;
+    display: block;
+    margin: 0 auto;
+}
+
+.sheet-stat-block label {
+    font-size: 0.8em;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Section Styles */
+.sheet-section {
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border: 1px solid #eee;
+}
+
+/* Roll Buttons */
+button[type="roll"] {
+    background: none;
+    border: none;
+    font-family: 'Crimson Text', serif;
+    font-weight: bold;
+    font-size: 1em;
+    cursor: pointer;
+    text-shadow: 0 1px 0 #fff;
+    margin-right: 5px;
+}
+
+button[type="roll"]:before {
+    font-family: 'dicefontd6';
+    content: 'F';
+    margin-right: 3px;
+}
+
+button[type="roll"]:hover {
+    color: #8b0000;
+}
+
+/* Move styling for Playbook Tab (Full Text) */
+.sheet-move-full span {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.sheet-move-full {
+    margin-bottom: 20px;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 10px;
+}
+
+.sheet-move-name {
+    font-weight: bold;
+    color: #8b0000;
+}
+
+/* Playbook Toggle Logic (Global for tabs) */
+input.sheet-playbook-toggle[value="american"]~.sheet-content-tab1 .sheet-american-only,
+input.sheet-playbook-toggle[value="american"]~.sheet-content-tab2 .sheet-american-only,
+input.sheet-playbook-toggle[value="american"]~.sheet-content-tab3 .sheet-american-only {
+    display: block;
+    /* This ensures it shows up in whichever tab is active */
+}
+
+/* Default hidden */
+.sheet-playbook-specific {
+    display: none;
+}
+
+/* Conditions */
+.sheet-conditions input {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+/* List Items */
+.sheet-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.sheet-list-item input[type="checkbox"] {
+    margin-top: 4px;
+}
+
+/* Footer credits */
+.sheet-footer {
+    text-align: center;
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 50px;
+}
