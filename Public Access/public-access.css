@@ -233,3 +233,16 @@ section.character, section.mysteries, section.tapes {
 .tabs-toggle[value="character"] ~ section.character, .tabs-toggle[value="mysteries"] ~ section.mysteries, .tabs-toggle[value="tapes"] ~ section.tapes {
   display: block;
 }
+/* Reliable Advantage/Disadvantage display for roll templates */
+.sheet-rolltemplate-com12 .sheet-adv-text,
+.sheet-rolltemplate-com12 .sheet-disadv-text {
+  display: none;
+}
+
+.sheet-rolltemplate-com12 .sheet-adv-text.sheet-adv-3d6k2 {
+  display: inline;
+}
+
+.sheet-rolltemplate-com12 .sheet-disadv-text.sheet-adv-3d6kl2 {
+  display: inline;
+}

@@ -16,16 +16,131 @@
 /* Background Image Container */
 .sheet-main-container {
     background-color: #ffffff;
-    background-image: url('london_skyline_bg.png');
-    /* User to replace with hosted URL */
+    background-image: url('https://github.com/lysanthus/roll20-character-sheets/blob/master/The%20Between/london_skyline_bg.png?raw=true');
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: 100% auto;
     min-height: 1000px;
-    /* Ensure enough height for BG */
+    /* Ensure enough height for styling */
     padding: 20px;
     padding-bottom: 250px;
-    /* Space for the skyline at bottom */
+    /* Space so content doesn't completely overlap skyline at the very bottom */
+}
+
+/* Options Panel & Gear Icon */
+.sheet-options-panel {
+    display: none;
+    background: #f8f9fa;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sheet-options-panel h4 {
+    margin-bottom: 5px;
+}
+
+.sheet-options-hint {
+    font-size: 0.75em;
+    font-style: italic;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.sheet-game-type-select {
+    width: 200px;
+    margin-top: 5px;
+}
+
+.sheet-options-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.sheet-options-cb-label {
+    font-size: 0.8em !important;
+    font-weight: normal !important;
+    width: auto !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+input.sheet-options-toggle:checked~.sheet-options-panel {
+    display: block;
+}
+
+input.sheet-options-toggle {
+    display: none;
+}
+
+.sheet-gear-icon {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    user-select: none;
+}
+
+.sheet-gear-icon:hover {
+    opacity: 1;
+}
+
+/* Game Type Exclusivity */
+input.sheet-game-type-flag:not([value="the_between"])~.sheet-options-panel .sheet-between-options-only {
+    display: none;
+}
+
+input.sheet-game-type-flag:not([value="the_between"])~.sheet-header .sheet-playbook-select option.sheet-between-core,
+input.sheet-game-type-flag:not([value="the_between"])~.sheet-header .sheet-playbook-select option.sheet-shadow-society {
+    display: none;
+}
+
+/* Playbook Dropdown Conditionals */
+input.sheet-flag-legacy[value="0"]~.sheet-header .sheet-playbook-select option[value="legacy"],
+input.sheet-flag-legacy[value=""]~.sheet-header .sheet-playbook-select option[value="legacy"],
+input.sheet-flag-dodger[value="0"]~.sheet-header .sheet-playbook-select option[value="dodger"],
+input.sheet-flag-dodger[value=""]~.sheet-header .sheet-playbook-select option[value="dodger"],
+input.sheet-flag-informals[value="0"]~.sheet-header .sheet-playbook-select option[value="informals"],
+input.sheet-flag-informals[value=""]~.sheet-header .sheet-playbook-select option[value="informals"],
+input.sheet-flag-underground[value="0"]~.sheet-header .sheet-playbook-select option[value="underground"],
+input.sheet-flag-underground[value=""]~.sheet-header .sheet-playbook-select option[value="underground"],
+input.sheet-flag-selkie[value="0"]~.sheet-header .sheet-playbook-select option[value="selkie"],
+input.sheet-flag-selkie[value=""]~.sheet-header .sheet-playbook-select option[value="selkie"],
+input.sheet-flag-martian[value="0"]~.sheet-header .sheet-playbook-select option[value="martian"],
+input.sheet-flag-martian[value=""]~.sheet-header .sheet-playbook-select option[value="martian"],
+input.sheet-flag-unquiet[value="0"]~.sheet-header .sheet-playbook-select option[value="unquiet"],
+input.sheet-flag-unquiet[value=""]~.sheet-header .sheet-playbook-select option[value="unquiet"],
+input.sheet-flag-facsimile[value="0"]~.sheet-header .sheet-playbook-select option[value="facsimile"],
+input.sheet-flag-facsimile[value=""]~.sheet-header .sheet-playbook-select option[value="facsimile"],
+input.sheet-flag-orphan[value="0"]~.sheet-header .sheet-playbook-select option[value="orphan"],
+input.sheet-flag-orphan[value=""]~.sheet-header .sheet-playbook-select option[value="orphan"] {
+    display: none;
+}
+
+/* Less Sexual Toggle Conditionals */
+.sheet-text-less-sexual {
+    display: none !important;
+}
+
+input.sheet-flag-less-sexual[value="1"] ~ div .sheet-text-explicit {
+    display: none !important;
+}
+
+input.sheet-flag-less-sexual[value="1"] ~ div span.sheet-text-less-sexual {
+    display: inline !important;
+}
+
+input.sheet-flag-less-sexual[value="1"] ~ div p.sheet-text-less-sexual {
+    display: block !important;
+}
+
+input.sheet-flag-less-sexual[value="1"] ~ div span.sheet-move-name.sheet-text-less-sexual {
+    display: block !important;
 }
 
 /* Utility Classes */
@@ -82,6 +197,18 @@ textarea {
     font-family: 'Lato', sans-serif;
     padding: 2px 5px;
     transition: border-bottom-color 0.3s;
+}
+
+/* Remove default spinners from number inputs to force manual entry/blur events */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+    /* Firefox */
 }
 
 input[type="text"]:focus,
@@ -214,6 +341,53 @@ input.sheet-tab-state[value="masks"]~.sheet-content-tab3 {
 }
 
 
+/* Playbook Lock Styles */
+.sheet-playbook-wrapper {
+    position: relative;
+    text-align: left;
+}
+
+.sheet-playbook-lock {
+    position: absolute;
+    right: 0;
+    top: 0;
+    opacity: 0;
+    width: 60px;
+    height: 24px;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.sheet-lock-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    pointer-events: none;
+}
+
+.sheet-lock-icon::before {
+    content: "UNLOCKED";
+    font-family: Arial, sans-serif;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: white;
+    background: #8b0000;
+    padding: 3px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.sheet-playbook-lock:checked+.sheet-lock-icon::before {
+    content: "LOCKED";
+    background: #555;
+}
+
+.sheet-playbook-lock:checked~.sheet-playbook-select {
+    pointer-events: none;
+    opacity: 0.6;
+    background-color: #eee;
+}
+
 /* Full Width Sections for Readability */
 .sheet-full-width-section {
     width: 100%;
@@ -261,6 +435,24 @@ input.sheet-tab-state[value="masks"]~.sheet-content-tab3 {
     font-size: 0.8em;
     margin-top: 5px;
     display: block;
+}
+
+input.sheet-stats-reminder-flag[value="0"]~.sheet-stats-reminder {
+    display: block;
+}
+
+input.sheet-stats-reminder-flag[value="1"]~.sheet-stats-reminder {
+    display: none;
+}
+
+.sheet-stats-reminder {
+    text-align: center;
+    color: #8b0000;
+    font-size: 0.95em;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 10px;
+    width: 100%;
 }
 
 /* Section Styles */
@@ -318,6 +510,216 @@ input.sheet-playbook-toggle[value="american"]~.sheet-content-tab3 .sheet-america
     /* This ensures it shows up in whichever tab is active */
 }
 
+input.sheet-playbook-toggle[value="factotum"]~.sheet-content-tab1 .sheet-factotum-only,
+input.sheet-playbook-toggle[value="factotum"]~.sheet-content-tab2 .sheet-factotum-only,
+input.sheet-playbook-toggle[value="factotum"]~.sheet-content-tab3 .sheet-factotum-only {
+    display: block;
+}
+
+input.sheet-playbook-toggle[value="explorer"]~.sheet-content-tab1 .sheet-explorer-only,
+input.sheet-playbook-toggle[value="explorer"]~.sheet-content-tab2 .sheet-explorer-only,
+input.sheet-playbook-toggle[value="explorer"]~.sheet-content-tab3 .sheet-explorer-only {
+    display: block;
+}
+
+input.sheet-playbook-toggle[value="undeniable"]~.sheet-content-tab1 .sheet-undeniable-only,
+input.sheet-playbook-toggle[value="undeniable"]~.sheet-content-tab2 .sheet-undeniable-only,
+input.sheet-playbook-toggle[value="undeniable"]~.sheet-content-tab3 .sheet-undeniable-only {
+    display: block;
+}
+
+input.sheet-playbook-toggle[value="vessel"]~.sheet-content-tab1 .sheet-vessel-only,
+input.sheet-playbook-toggle[value="vessel"]~.sheet-content-tab2 .sheet-vessel-only,
+input.sheet-playbook-toggle[value="vessel"]~.sheet-content-tab3 .sheet-vessel-only {
+    display: block;
+}
+
+input.sheet-playbook-toggle[value="mother"]~.sheet-content-tab1 .sheet-mother-only,
+input.sheet-playbook-toggle[value="mother"]~.sheet-content-tab2 .sheet-mother-only,
+input.sheet-playbook-toggle[value="mother"]~.sheet-content-tab3 .sheet-mother-only {
+    display: block;
+}
+
+input.sheet-playbook-toggle[value="orphan"]~.sheet-content-tab1 .sheet-orphan-only,
+input.sheet-playbook-toggle[value="orphan"]~.sheet-content-tab2 .sheet-orphan-only,
+input.sheet-playbook-toggle[value="orphan"]~.sheet-content-tab3 .sheet-orphan-only {
+    display: block;
+}
+
+/* Orphan Permanent Condition Lock */
+input.sheet-playbook-toggle[value="orphan"]~.sheet-content-tab1 input[name="attr_condition_1"] {
+    pointer-events: none;
+    color: #8b0000;
+    font-weight: bold;
+    background-color: rgba(139, 0, 0, 0.05);
+    /* Slight tint to show it's locked */
+}
+
+
+/* Reflection Background Image Layout */
+.sheet-reflection-widget {
+    position: relative;
+    width: 612px;
+    height: 408px;
+    margin: 10px auto;
+    background-image: url('https://raw.githubusercontent.com/lysanthus/roll20-character-sheets/refs/heads/master/The%20Between/undeniable-frame.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sheet-reflection-grid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+    width: 60%;
+    height: 50%;
+}
+
+.sheet-reflection-grid input[type="checkbox"] {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* The Child Widget for The Mother */
+.sheet-child-widget {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto;
+    gap: 15px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.sheet-child-doll-container {
+    grid-column: 2;
+    text-align: center;
+}
+
+.sheet-child-doll-container img {
+    max-width: 180px;
+    height: auto;
+    border: 2px solid #555;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+.sheet-child-left-col {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 100%;
+    gap: 15px;
+    padding-right: 10px;
+}
+
+.sheet-child-right-col {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 100%;
+    gap: 15px;
+    padding-left: 10px;
+}
+
+.sheet-child-left-col label,
+.sheet-child-right-col label {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 5px;
+    margin: 0;
+}
+
+/* Collection List - 2 Column */
+.sheet-collection-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 15px;
+    margin: 10px 0;
+    font-size: 0.9em;
+}
+
+.sheet-collection-list .sheet-list-item {
+    margin-bottom: 2px;
+}
+
+/* R.E.C. Tracking Widget */
+.sheet-rec-tracker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.sheet-rec-divider {
+    font-weight: bold;
+    color: #999;
+    margin: 0 4px;
+}
+
+.sheet-rec-pair-2,
+.sheet-rec-pair-3 {
+    opacity: 0.3;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sheet-rec-pair-1 {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+input.sheet-rec-unlock-1[value="on"]~.sheet-rec-tracker .sheet-rec-pair-2 {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+input.sheet-rec-unlock-2[value="on"]~.sheet-rec-tracker .sheet-rec-pair-3 {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Many Faces, Many Masters Logic */
+input.sheet-toggle-many-masters:not(:checked)~.sheet-many-masters-submove {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+input.sheet-fog-shrouded-state[value="1"]~.sheet-blood-soaked-portal {
+    opacity: 0.3;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+.sheet-fog-shrouded-bridge {
+    display: none;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dotted #ccc;
+}
+
+input.sheet-fog-shrouded-state[value="1"]~.sheet-fog-shrouded-bridge {
+    display: block;
+}
+
 /* Default hidden */
 .sheet-playbook-specific {
     display: none;
@@ -348,4 +750,607 @@ input.sheet-playbook-toggle[value="american"]~.sheet-content-tab3 .sheet-america
     font-size: 0.8em;
     color: #777;
     margin-top: 50px;
+}
+
+/* Custom Roll Template: The Between */
+.sheet-rolltemplate-between .sheet-template-container {
+    background-color: #fcfaf5;
+    border: 2px solid #52050a;
+    border-radius: 5px;
+    font-family: 'Crimson Text', serif;
+    overflow: hidden;
+    margin-bottom: 5px;
+    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.sheet-rolltemplate-between .sheet-template-header {
+    background-color: #52050a;
+    color: #e6dac3;
+    padding: 10px;
+    border-bottom: 2px solid #ab8f45;
+    font-size: 1.25em;
+    font-weight: bold;
+    text-align: center;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sheet-rolltemplate-between .sheet-template-title {
+    display: block;
+}
+
+.sheet-rolltemplate-between .sheet-template-subtitle {
+    display: block;
+    font-size: 0.8em;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #d1b98a;
+    margin-top: 2px;
+}
+
+.sheet-rolltemplate-between .sheet-template-body {
+    padding: 10px;
+}
+
+.sheet-rolltemplate-between .sheet-template-roll-result {
+    text-align: center;
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.sheet-rolltemplate-between .sheet-template-roll-bubble {
+    display: inline-block;
+    background-color: #e6dac3;
+    color: #52050a;
+    border: 2px solid #ab8f45;
+    border-radius: 50%;
+    padding: 8px 12px;
+    margin-left: 10px;
+    box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sheet-rolltemplate-between .sheet-template-success,
+.sheet-rolltemplate-between .sheet-template-crit,
+.sheet-rolltemplate-between .sheet-template-partial,
+.sheet-rolltemplate-between .sheet-template-miss {
+    border-left: 4px solid;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background-color: rgba(0, 0, 0, 0.03);
+    font-size: 1.05em;
+    line-height: 1.3em;
+}
+
+.sheet-rolltemplate-between .sheet-template-success {
+    border-color: #5b8a5b;
+}
+
+.sheet-rolltemplate-between .sheet-template-crit {
+    border-color: #ab8f45;
+}
+
+.sheet-rolltemplate-between .sheet-template-partial {
+    border-color: #d1a847;
+    background-color: rgba(209, 168, 71, 0.05);
+}
+
+.sheet-rolltemplate-between .sheet-template-miss {
+    border-color: #9c2727;
+    background-color: rgba(156, 39, 39, 0.05);
+}
+
+.sheet-rolltemplate-between .sheet-template-outcome-title {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 0.95em;
+}
+
+.sheet-rolltemplate-between .sheet-template-success .sheet-template-outcome-title {
+    color: #5b8a5b;
+}
+
+.sheet-rolltemplate-between .sheet-template-crit .sheet-template-outcome-title {
+    color: #ab8f45;
+}
+
+.sheet-rolltemplate-between .sheet-template-partial .sheet-template-outcome-title {
+    color: #b8912e;
+}
+
+.sheet-rolltemplate-between .sheet-template-miss .sheet-template-outcome-title {
+    color: #9c2727;
+}
+
+.sheet-rolltemplate-between .sheet-template-bump {
+    margin-top: 8px;
+    text-align: right;
+}
+
+.sheet-rolltemplate-between .sheet-template-bump a {
+    display: inline-block;
+    padding: 3px 10px;
+    background-color: #52050a;
+    color: #e6dac3 !important;
+    border: 1px solid #ab8f45;
+    border-radius: 4px;
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 0.88em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.15s ease-in-out;
+}
+
+.sheet-rolltemplate-between .sheet-template-bump a:hover {
+    background-color: #73070e;
+    color: #ffffff !important;
+    border-color: #d1b98a;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.sheet-rolltemplate-between .sheet-template-desc {
+    padding: 10px;
+    font-style: italic;
+    font-size: 0.95em;
+    background-color: #eae5d8;
+    border-top: 1px solid #ccc;
+}
+
+/* Gilded Door Disable Toggle */
+.sheet-gilded-disable-btn {
+    font-size: 0.75em !important;
+    text-transform: uppercase;
+    font-weight: normal;
+    color: #666;
+    background: #eee;
+    border: 1px solid #ccc;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: auto !important;
+    /* pushes button to far right */
+    width: auto !important;
+}
+
+.sheet-gilded-disable-btn:hover {
+    background: #e0e0e0;
+}
+
+input.sheet-gilded-disable-toggle:checked~div.sheet-flex-row .sheet-gilded-door-title,
+input.sheet-gilded-disable-toggle:checked~.sheet-gilded-door-desc {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+input.sheet-gilded-disable-toggle:checked~div.sheet-flex-row .sheet-gilded-door-cb {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Roll Template Enhancements */
+.sheet-rolltemplate-between .sheet-rolltype-indicator {
+    text-align: center;
+    font-size: 0.7em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.sheet-rolltemplate-between .sheet-type-3d6kh2 {
+    background-color: rgba(163, 217, 163, 0.1);
+    color: #a3d9a3;
+    border: 1px solid rgba(163, 217, 163, 0.3);
+}
+
+.sheet-rolltemplate-between .sheet-type-3d6kh2:before {
+    content: "Advantage";
+}
+
+.sheet-rolltemplate-between .sheet-type-3d6kl2 {
+    background-color: rgba(217, 115, 115, 0.1);
+    color: #d97373;
+    border: 1px solid rgba(217, 115, 115, 0.3);
+}
+
+.sheet-rolltemplate-between .sheet-type-3d6kl2:before {
+    content: "Disadvantage";
+}
+
+.sheet-rolltemplate-between .sheet-type-2d6 {
+    display: none;
+}
+
+/* ========================================================================= */
+/* HARGRAVE HOUSE SHEET MODE STYLES                                          */
+/* ========================================================================= */
+
+.sheet-mode-select {
+    width: 220px;
+    margin-top: 5px;
+}
+
+/* Default Mode (Hunter): Hide Hargrave House elements */
+.sheet-hargrave-options-only,
+.sheet-hargrave-header,
+.sheet-hh-tab-content {
+    display: none;
+}
+
+/* Hargrave House Mode Active: Hide Hunter elements, show Hargrave House elements */
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-options-panel .sheet-hunter-options-only,
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-hunter-header,
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-hunter-stats,
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-content-tab1,
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-content-tab2,
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-content-tab3 {
+    display: none !important;
+}
+
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-options-panel .sheet-hargrave-options-only {
+    display: block;
+}
+
+input.sheet-mode-flag[value="hargrave_house"] ~ .sheet-hargrave-header {
+    display: flex;
+}
+
+/* Hargrave House Active Tab Highlighting */
+input.sheet-hh-tab-state[value="rooms"] ~ .sheet-hargrave-header .sheet-hh-tab-buttons button[name="act_hhtab_rooms"],
+input.sheet-hh-tab-state[value="residents"] ~ .sheet-hargrave-header .sheet-hh-tab-buttons button[name="act_hhtab_residents"],
+input.sheet-hh-tab-state[value="communal"] ~ .sheet-hargrave-header .sheet-hh-tab-buttons button[name="act_hhtab_communal"] {
+    color: #000;
+    border: 2px solid #333;
+    border-bottom: 2px solid #fff;
+    background: #fff;
+    margin-bottom: -7px;
+    z-index: 5;
+}
+
+/* Hargrave House Tab Content Visibility (only when in Hargrave House mode) */
+input.sheet-mode-flag[value="hargrave_house"] ~ input.sheet-hh-tab-state[value="rooms"] ~ .sheet-hh-content-rooms,
+input.sheet-mode-flag[value="hargrave_house"] ~ input.sheet-hh-tab-state[value="residents"] ~ .sheet-hh-content-residents,
+input.sheet-mode-flag[value="hargrave_house"] ~ input.sheet-hh-tab-state[value="communal"] ~ .sheet-hh-content-communal {
+    display: block;
+    margin-top: 20px;
+}
+
+/* Keeper Room Spawner Controls in Options Panel */
+.sheet-hh-spawner-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.sheet-hh-room-picker {
+    width: 270px;
+    border: 1px solid #aaa;
+    background: #fff;
+    padding: 4px 8px;
+}
+
+button[type="action"].sheet-hh-spawner-btn {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85em;
+    font-weight: bold;
+    background: #333;
+    color: #fff;
+    border: 1px solid #222;
+    border-radius: 4px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button[type="action"].sheet-hh-spawner-btn:hover {
+    background: #555;
+}
+
+button[type="action"].sheet-hh-spawner-btn-unlock {
+    background: #8b0000;
+    border-color: #52050a;
+}
+
+button[type="action"].sheet-hh-spawner-btn-unlock:hover {
+    background: #a51c1c;
+}
+
+input[type="text"].sheet-hh-spawner-status {
+    width: 100%;
+    margin-top: 8px;
+    border: none;
+    background: transparent;
+    color: #52050a;
+    font-size: 0.85em;
+    font-style: italic;
+}
+
+/* Hargrave House Cards (Rooms & Residents) */
+.sheet-hh-section-intro {
+    font-size: 0.9em;
+    font-style: italic;
+    color: #555;
+    margin: 4px 0 15px 0;
+}
+
+.sheet-hh-card {
+    background: rgba(252, 250, 245, 0.95);
+    border: 1px solid #ccc;
+    border-left: 4px solid #52050a;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.sheet-hh-card-header {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.sheet-hh-card-title-group {
+    flex: 2;
+}
+
+.sheet-hh-card-tag-group {
+    flex: 1;
+}
+
+.sheet-hh-card-header label {
+    display: block;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    color: #666;
+}
+
+.sheet-hh-title-input {
+    width: 100%;
+    font-family: 'Crimson Text', serif !important;
+    font-size: 1.25em !important;
+    font-weight: 700;
+    color: #52050a;
+}
+
+.sheet-hh-card-tag-group input {
+    width: 100%;
+    font-size: 0.9em;
+    font-style: italic;
+    color: #555;
+}
+
+/* Prompts & Consultation Bar */
+.sheet-hh-prompts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #f0ece1;
+    border: 1px solid #ded8c8;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+}
+
+.sheet-hh-prompts-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #444;
+    margin-right: 4px;
+}
+
+.sheet-hh-prompt-pill,
+.sheet-hh-completed-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85em !important;
+    width: auto !important;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.sheet-hh-prompt-assign {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85em !important;
+    font-weight: bold;
+    color: #333;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.sheet-hh-prompt-input {
+    width: 90px !important;
+    font-size: 0.9em !important;
+    padding: 1px 4px !important;
+    border-bottom: 1px solid #999 !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sheet-hh-compact-textarea {
+    height: 36px !important;
+    min-height: 36px !important;
+    overflow-y: auto;
+}
+
+.sheet-hh-completed-pill {
+    margin-left: auto !important;
+    color: #52050a;
+    font-weight: bold;
+}
+
+.sheet-hh-field-block {
+    margin-bottom: 10px;
+}
+
+.sheet-hh-field-block:last-child {
+    margin-bottom: 0;
+}
+
+.sheet-hh-field-block label {
+    display: block;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 3px;
+}
+
+.sheet-hh-unlock-block {
+    background: rgba(171, 143, 69, 0.08);
+    border: 1px dashed #ab8f45;
+    padding: 8px 10px;
+    border-radius: 3px;
+}
+
+.sheet-hh-unlock-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.sheet-hh-unlock-header label {
+    color: #52050a;
+    margin-bottom: 0;
+}
+
+.sheet-hh-track-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sheet-hh-track-label-input {
+    width: 150px;
+    font-size: 0.8em;
+    text-align: right;
+}
+
+.sheet-hh-track-select {
+    width: auto !important;
+    font-size: 0.8em;
+    padding: 1px 4px;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+/* Expandable Room Checkboxes (0 to 6) */
+.sheet-room-boxes,
+.sheet-res-boxes {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sheet-room-cb,
+.sheet-res-cb {
+    display: none;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+input.sheet-room-track-max[value="0"] ~ .sheet-hh-unlock-block .sheet-hh-track-label-input,
+input.sheet-room-track-max[value="0"] ~ .sheet-hh-unlock-block .sheet-room-boxes {
+    display: none;
+}
+
+input.sheet-room-track-max[value="1"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="2"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="2"] ~ .sheet-hh-unlock-block .sheet-room-cb-2,
+input.sheet-room-track-max[value="3"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="3"] ~ .sheet-hh-unlock-block .sheet-room-cb-2,
+input.sheet-room-track-max[value="3"] ~ .sheet-hh-unlock-block .sheet-room-cb-3,
+input.sheet-room-track-max[value="4"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="4"] ~ .sheet-hh-unlock-block .sheet-room-cb-2,
+input.sheet-room-track-max[value="4"] ~ .sheet-hh-unlock-block .sheet-room-cb-3,
+input.sheet-room-track-max[value="4"] ~ .sheet-hh-unlock-block .sheet-room-cb-4,
+input.sheet-room-track-max[value="5"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="5"] ~ .sheet-hh-unlock-block .sheet-room-cb-2,
+input.sheet-room-track-max[value="5"] ~ .sheet-hh-unlock-block .sheet-room-cb-3,
+input.sheet-room-track-max[value="5"] ~ .sheet-hh-unlock-block .sheet-room-cb-4,
+input.sheet-room-track-max[value="5"] ~ .sheet-hh-unlock-block .sheet-room-cb-5,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-1,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-2,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-3,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-4,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-5,
+input.sheet-room-track-max[value="6"] ~ .sheet-hh-unlock-block .sheet-room-cb-6 {
+    display: inline-block;
+}
+
+/* Expandable Resident Consultation Checkboxes (0 to 8, default 3) */
+input.sheet-res-track-max[value="0"] ~ .sheet-hh-prompts-bar .sheet-res-boxes {
+    display: none;
+}
+
+input.sheet-res-track-max[value="1"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="2"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="2"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="3"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="3"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="3"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="4"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="4"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="4"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="4"] ~ .sheet-hh-prompts-bar .sheet-res-cb-4,
+input.sheet-res-track-max[value="5"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="5"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="5"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="5"] ~ .sheet-hh-prompts-bar .sheet-res-cb-4,
+input.sheet-res-track-max[value="5"] ~ .sheet-hh-prompts-bar .sheet-res-cb-5,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-4,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-5,
+input.sheet-res-track-max[value="6"] ~ .sheet-hh-prompts-bar .sheet-res-cb-6,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-4,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-5,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-6,
+input.sheet-res-track-max[value="7"] ~ .sheet-hh-prompts-bar .sheet-res-cb-7,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-1,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-2,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-3,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-4,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-5,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-6,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-7,
+input.sheet-res-track-max[value="8"] ~ .sheet-hh-prompts-bar .sheet-res-cb-8 {
+    display: inline-block;
+}
+
+/* Communal Unlocks Visibility (Witch's Cupboard & King in Shadows Mask Rewards) */
+input.sheet-flag-witch-cupboard[value="0"] ~ .sheet-hh-content-communal .sheet-witch-cupboard-section,
+input.sheet-flag-king-masks[value="0"] ~ .sheet-hh-content-communal .sheet-king-masks-section {
+    display: none;
+}
+
+/* Shadow Society Rooms Visibility in Keeper Room Loader */
+input.sheet-flag-ss-rooms[value="0"] ~ .sheet-options-panel select.sheet-hh-room-picker hr.sheet-hh-ss-room,
+input.sheet-flag-ss-rooms[value="0"] ~ .sheet-options-panel select.sheet-hh-room-picker optgroup.sheet-hh-ss-rooms,
+input.sheet-flag-ss-rooms[value="0"] ~ .sheet-options-panel select.sheet-hh-room-picker option.sheet-hh-ss-room,
+input.sheet-flag-ss-rooms[value=""] ~ .sheet-options-panel select.sheet-hh-room-picker hr.sheet-hh-ss-room,
+input.sheet-flag-ss-rooms[value=""] ~ .sheet-options-panel select.sheet-hh-room-picker optgroup.sheet-hh-ss-rooms,
+input.sheet-flag-ss-rooms[value=""] ~ .sheet-options-panel select.sheet-hh-room-picker option.sheet-hh-ss-room {
+    display: none !important;
 }
